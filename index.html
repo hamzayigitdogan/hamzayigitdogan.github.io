@@ -35,6 +35,7 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 .b1{max-width:400px;padding:10px 18px;border-radius:20px 20px 20px 6px;background:rgba(255,244,230,.5);color:#5a3a5c}
 .b2{margin-left:200px;max-width:340px;padding:10px 18px;border-radius:20px 20px 6px 20px;background:rgba(74,46,80,.72);color:#fff4e6;overflow-wrap:anywhere}
 .b3{max-width:460px;padding:12px 20px 14px;border-radius:22px 22px 22px 6px;background:#fff4e6;color:#3b2443;font-size:17px;box-shadow:0 10px 30px rgba(90,40,80,.18)}
+#say{display:block;max-height:5.6em;overflow-y:auto;overscroll-behavior:contain}
 .tag{font-family:var(--round);font-weight:700;font-size:12px;letter-spacing:.6px;color:#b8492a;margin-bottom:2px}
 .post{position:absolute;left:940px;top:476px;display:flex;flex-direction:column;align-items:center}
 .sign{position:relative;display:block;font-family:var(--round);font-weight:700;font-size:20px;letter-spacing:.3px;color:#fff4e6;text-decoration:none;background:#8b5a34;padding:13px 26px 13px 46px;clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.12)}
@@ -42,7 +43,8 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 .sign:focus-visible{outline:none;background:#a8744a;text-decoration:underline;text-underline-offset:3px}
 .pole{width:12px;height:110px;background:linear-gradient(90deg,#6b4226,#7d4f2b)}
 .pole-shadow{width:46px;height:8px;border-radius:50%;background:rgba(40,20,50,.3)}
-.chat{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center}
+.chat{position:absolute;left:0;right:0;top:700px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.note{margin:0;font-size:12px;line-height:1.35;color:#eadbe6;text-align:center;max-width:540px}
 .chat form{display:flex;align-items:center;gap:8px;width:540px;padding:7px 7px 7px 22px;box-sizing:border-box;border-radius:999px;background:rgba(255,244,230,.94);box-shadow:0 10px 30px rgba(30,15,40,.35)}
 .chat input{flex:1;min-width:0;border:none;background:transparent;font-family:Nunito,sans-serif;font-size:16px;color:#3b2443;outline:none}
 .chat input::placeholder{color:#8a6a86}
@@ -68,6 +70,7 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
   .b1{align-self:flex-start;max-width:88%}
   .b2{margin-left:0;align-self:flex-end;max-width:80%}
   .b3{align-self:flex-start}
+  #say{max-height:9.8em}
   .post{position:absolute;top:8px;left:auto;right:max(16px,env(safe-area-inset-right))}
   .sign{font-size:15px;letter-spacing:.2px;padding:9px 26px 9px 14px;border-radius:6px 0 0 6px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.12)}
   .pole,.pole-shadow{display:none}
@@ -199,9 +202,10 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 <div class="chat">
 <form id="chat">
 <label for="msg" class="sr">Mesaj</label>
-<input id="msg" placeholder="Ateşin başına sohbet et" autocomplete="off" maxlength="200">
+<input id="msg" aria-describedby="note" placeholder="Ateşin başına sohbet et" autocomplete="off" maxlength="200">
 <button type="submit" aria-label="Gönder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
 </form>
+<p class="note" id="note">Mesajların yapay zekâ ile işlenir; sohbet geçmişin sunucuda saklanır.</p>
 </div>
 </main>
 <script>
@@ -223,6 +227,19 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
   var SOHBET_URL='https://slowly-show-depth-colorado.trycloudflare.com/chat';
   var say=document.getElementById('say'),you=document.getElementById('you'),msg=document.getElementById('msg');
   var btn=document.querySelector('.chat button'),bekliyor=false;
+  // Her tarayıcı sekmesi kendi rastgele kimliğini kullanır; böylece sohbet geçmişleri birbirine karışmaz.
+  function yeniKimlik(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+    var h=Array.prototype.map.call(b,function(x){return (x+256).toString(16).slice(1);}).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  var oturum=null;
+  try{oturum=sessionStorage.getItem('kampci-oturum');}catch(e){}
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(oturum||'')){
+    oturum=yeniKimlik();
+    try{sessionStorage.setItem('kampci-oturum',oturum);}catch(e){}
+  }
   function bitti(metin){say.textContent=metin;bekliyor=false;btn.disabled=false;}
   document.getElementById('chat').addEventListener('submit',function(e){
     e.preventDefault();
@@ -237,7 +254,7 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
     bekliyor=true;btn.disabled=true;say.textContent='Kampçı düşünüyor…';
     var ctrl=window.AbortController?new AbortController():null;
     var zaman=setTimeout(function(){if(ctrl)ctrl.abort();},10000);
-    fetch(SOHBET_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v}),signal:ctrl?ctrl.signal:undefined})
+    fetch(SOHBET_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v,session:oturum}),signal:ctrl?ctrl.signal:undefined})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {r:r,d:d};});})
       .then(function(x){
         clearTimeout(zaman);
