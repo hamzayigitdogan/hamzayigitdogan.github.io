@@ -13,6 +13,7 @@
 @font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/nunito-latin.woff2") format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{--s:1;--tx:0px;--ty:0px;--round:'M PLUS Rounded 1c',Nunito,sans-serif}
 html,body{margin:0;height:100%}
+html{background:#4c3758}
 body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hidden}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes flick{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.07)}}
@@ -38,7 +39,7 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 .post{position:absolute;left:940px;top:476px;display:flex;flex-direction:column;align-items:center}
 .sign{position:relative;display:block;font-family:var(--round);font-weight:700;font-size:20px;letter-spacing:.3px;color:#fff4e6;text-decoration:none;background:#8b5a34;padding:13px 26px 13px 46px;clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.12)}
 .sign:hover{background:#9a6640}
-.sign:focus-visible{outline:3px solid #fff4e6;outline-offset:2px}
+.sign:focus-visible{outline:none;background:#a8744a;text-decoration:underline;text-underline-offset:3px}
 .pole{width:12px;height:110px;background:linear-gradient(90deg,#6b4226,#7d4f2b)}
 .pole-shadow{width:46px;height:8px;border-radius:50%;background:rgba(40,20,50,.3)}
 .chat{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center}
@@ -48,34 +49,44 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 .chat button{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff4e6;background:#b8492a;border:none;border-radius:50%;cursor:pointer}
 .chat button:focus-visible{outline:3px solid #3b2443;outline-offset:2px}
 .chat form:focus-within{box-shadow:0 0 0 3px rgba(184,73,42,.5),0 10px 30px rgba(30,15,40,.35)}
+.edge{display:none}
+.gap{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Dar ve kısa ekranlar: yazılar normal boyda, sahne altta */
 @media (max-width:699px),(max-height:519px),(max-aspect-ratio:6/5){
-  .name{top:16px;left:16px;font-size:20px}
+  .name{top:16px;left:max(16px,env(safe-area-inset-left));font-size:20px}
+  .edge{display:block;position:fixed;left:0;right:0;height:12px;pointer-events:none}
+  .edge-top{top:0;background:#eeb08f}
+  .edge-bottom{bottom:0;background:#4c3758}
   .ui{position:fixed;inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:64px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
-  .talk{position:static;width:100%;max-width:460px}
+  .talk{position:static;width:100%;max-width:460px;margin-top:auto}
+  /* balonlar ayının hemen üstünde dursun; yer yoksa bu boşluk küçülür */
+  .gap{display:block;flex:0 1 calc(425px*var(--s) - 88px - env(safe-area-inset-bottom));min-height:0}
   .b{max-width:100%}
   .b1{align-self:flex-start;max-width:88%}
   .b2{margin-left:0;align-self:flex-end;max-width:80%}
   .b3{align-self:flex-start}
-  .post{position:static}
+  .post{position:absolute;top:8px;left:auto;right:max(16px,env(safe-area-inset-right))}
+  .sign{font-size:15px;letter-spacing:.2px;padding:9px 26px 9px 14px;border-radius:6px 0 0 6px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.12)}
   .pole,.pole-shadow{display:none}
-  .chat{position:static;margin-top:auto;width:100%}
+  .chat{position:static;width:100%}
   .chat form{width:100%;max-width:540px}
 }
 /* Yatay telefon: yazılar solda, sahne sağda */
 @media (max-height:519px) and (min-aspect-ratio:6/5){
   .ui{align-items:flex-start;padding:52px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}
-  .b1,.b2{display:none}
+  .b1,.b2,.gap{display:none}
+  .talk{margin-top:0}
+  .chat{margin-top:auto}
   .talk,.chat{width:min(420px,48vw)}
   .b3{font-size:15px}
-  .post{align-self:flex-start}
-  .sign{font-size:17px;padding:9px 20px 9px 36px}
 }
+@media (max-width:359px){.name{font-size:17px}}
 </style>
 </head>
 <body>
+<div class="edge edge-top" aria-hidden="true"></div><div class="edge edge-bottom" aria-hidden="true"></div>
 <p class="name">Hamza Yiğit Doğan</p>
 <div class="layer scene">
 <svg style="position:absolute;inset:0;overflow:visible" width="1280" height="800" viewBox="0 0 1280 800" aria-hidden="true">
@@ -178,6 +189,7 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 <div class="b b2 rise" id="you">Sen kimsin?</div>
 <div class="b b3 rise" aria-live="polite"><div class="tag">KAMPÇI</div><span id="say">Ben Kampçı. Hamza Yiğit Doğan’ın bütün projelerini sırtımda taşıyorum.</span></div>
 </div>
+<div class="gap"></div>
 <div class="post">
 <a class="sign" id="sign" href="#projeler">Projeler</a>
 <div class="pole"></div>
