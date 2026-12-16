@@ -47,6 +47,7 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 .chat input{flex:1;min-width:0;border:none;background:transparent;font-family:Nunito,sans-serif;font-size:16px;color:#3b2443;outline:none}
 .chat input::placeholder{color:#8a6a86}
 .chat button{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff4e6;background:#b8492a;border:none;border-radius:50%;cursor:pointer}
+.chat button:disabled{opacity:.6;cursor:default}
 .chat button:focus-visible{outline:3px solid #3b2443;outline-offset:2px}
 .chat form:focus-within{box-shadow:0 0 0 3px rgba(184,73,42,.5),0 10px 30px rgba(30,15,40,.35)}
 .edge{display:none}
@@ -218,14 +219,35 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
   fit();
   window.addEventListener('resize',fit);
 
+  // Sohbet sunucusunun adresi. Boş bırakılırsa Kampçı sabit bir cevap verir.
+  var SOHBET_URL='https://slowly-show-depth-colorado.trycloudflare.com/chat';
   var say=document.getElementById('say'),you=document.getElementById('you'),msg=document.getElementById('msg');
+  var btn=document.querySelector('.chat button'),bekliyor=false;
+  function bitti(metin){say.textContent=metin;bekliyor=false;btn.disabled=false;}
   document.getElementById('chat').addEventListener('submit',function(e){
     e.preventDefault();
     var v=msg.value.trim();
-    if(!v)return;
+    if(!v||bekliyor)return;
     you.textContent=v;
-    say.textContent='Sohbet ateşi daha tam yanmadı. Yakında burada konuşabileceğiz, şimdilik marshmallow’un tadını çıkar!';
     msg.value='';
+    if(!SOHBET_URL){
+      say.textContent='Sohbet ateşi daha tam yanmadı. Yakında burada konuşabileceğiz, şimdilik marshmallow’un tadını çıkar!';
+      return;
+    }
+    bekliyor=true;btn.disabled=true;say.textContent='Kampçı düşünüyor…';
+    var ctrl=window.AbortController?new AbortController():null;
+    var zaman=setTimeout(function(){if(ctrl)ctrl.abort();},10000);
+    fetch(SOHBET_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v}),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {r:r,d:d};});})
+      .then(function(x){
+        clearTimeout(zaman);
+        if(x.r.ok&&x.d.reply)bitti(x.d.reply);
+        else if(x.r.status===429)bitti('Biraz yavaş yolcu, ateş kaçmıyor. Birazdan tekrar yaz.');
+        else bitti('Bir şeyler ters gitti. Bir daha dener misin?');
+      },function(){
+        clearTimeout(zaman);
+        bitti('Kampçı şu an uyuyor gibi. Biraz sonra tekrar dene.');
+      });
   });
   document.getElementById('sign').addEventListener('click',function(e){
     e.preventDefault();
