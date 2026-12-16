@@ -7,11 +7,11 @@
 <meta name="description" content="Hamza Yiğit Doğan'ın kişisel sitesi.">
 <meta name="theme-color" content="#eeb08f">
 <style>
-@font-face{font-family:'Fredoka';font-style:normal;font-weight:500 600;font-display:swap;src:url("fonts/fredoka-latin-ext.woff2") format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Fredoka';font-style:normal;font-weight:500 600;font-display:swap;src:url("fonts/fredoka-latin.woff2") format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:700;font-display:swap;src:url("fonts/mplus-rounded-latin-ext.woff2") format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'M PLUS Rounded 1c';font-style:normal;font-weight:700;font-display:swap;src:url("fonts/mplus-rounded-latin.woff2") format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/nunito-latin-ext.woff2") format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/nunito-latin.woff2") format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{--s:1;--tx:0px;--ty:0px}
+:root{--s:1;--tx:0px;--ty:0px;--round:'M PLUS Rounded 1c',Nunito,sans-serif}
 html,body{margin:0;height:100%}
 body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hidden}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
@@ -28,15 +28,15 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 
 /* Sahne ve arayüz aynı 1280x800 tuvali paylaşır; betik ekrana sığdırır */
 .layer{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;transform:translate(var(--tx),var(--ty)) scale(var(--s))}
-.name{position:absolute;z-index:2;margin:0;top:max(16px,calc(30px*var(--s)));left:max(16px,calc(44px*var(--s)));font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:max(18px,calc(24px*var(--s)));line-height:1.2;color:#3b2443}
+.name{position:absolute;z-index:2;margin:0;top:max(16px,calc(30px*var(--s)));left:max(16px,calc(44px*var(--s)));font-family:var(--round);font-weight:700;font-size:max(18px,calc(24px*var(--s)));line-height:1.2;color:#3b2443}
 .talk{position:absolute;left:0;right:0;top:104px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .b{box-sizing:border-box;font-size:15px;line-height:1.4}
 .b1{max-width:400px;padding:10px 18px;border-radius:20px 20px 20px 6px;background:rgba(255,244,230,.5);color:#5a3a5c}
 .b2{margin-left:200px;max-width:340px;padding:10px 18px;border-radius:20px 20px 6px 20px;background:rgba(74,46,80,.72);color:#fff4e6;overflow-wrap:anywhere}
 .b3{max-width:460px;padding:12px 20px 14px;border-radius:22px 22px 22px 6px;background:#fff4e6;color:#3b2443;font-size:17px;box-shadow:0 10px 30px rgba(90,40,80,.18)}
-.tag{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:12px;letter-spacing:.6px;color:#b8492a;margin-bottom:2px}
+.tag{font-family:var(--round);font-weight:700;font-size:12px;letter-spacing:.6px;color:#b8492a;margin-bottom:2px}
 .post{position:absolute;left:940px;top:476px;display:flex;flex-direction:column;align-items:center}
-.sign{position:relative;display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px;letter-spacing:.3px;color:#fff4e6;text-decoration:none;background:#8b5a34;padding:13px 26px 13px 46px;clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.12)}
+.sign{position:relative;display:block;font-family:var(--round);font-weight:700;font-size:20px;letter-spacing:.3px;color:#fff4e6;text-decoration:none;background:#8b5a34;padding:13px 26px 13px 46px;clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.12)}
 .sign:hover{background:#9a6640}
 .sign:focus-visible{outline:3px solid #fff4e6;outline-offset:2px}
 .pole{width:12px;height:110px;background:linear-gradient(90deg,#6b4226,#7d4f2b)}
@@ -52,6 +52,7 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
 
 /* Dar ve kısa ekranlar: yazılar normal boyda, sahne altta */
 @media (max-width:699px),(max-height:519px),(max-aspect-ratio:6/5){
+  .name{top:16px;left:16px;font-size:20px}
   .ui{position:fixed;inset:0;width:auto;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:64px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
   .talk{position:static;width:100%;max-width:460px}
   .b{max-width:100%}
@@ -62,6 +63,15 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
   .pole,.pole-shadow{display:none}
   .chat{position:static;margin-top:auto;width:100%}
   .chat form{width:100%;max-width:540px}
+}
+/* Yatay telefon: yazılar solda, sahne sağda */
+@media (max-height:519px) and (min-aspect-ratio:6/5){
+  .ui{align-items:flex-start;padding:52px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}
+  .b1,.b2{display:none}
+  .talk,.chat{width:min(420px,48vw)}
+  .b3{font-size:15px}
+  .post{align-self:flex-start}
+  .sign{font-size:17px;padding:9px 20px 9px 36px}
 }
 </style>
 </head>
@@ -186,6 +196,7 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
   var root=document.documentElement;
   function fit(){
     var w=window.innerWidth,h=window.innerHeight,s;
+    if(h<520&&w>=h*1.2){s=h/800;root.style.setProperty('--s',s);root.style.setProperty('--tx',(w*0.74-640*s)+'px');root.style.setProperty('--ty','0px');return;}
     if(w<700||h<520||w<h*1.2){s=Math.min(w/600,h/700);}
     else{s=Math.min(Math.max(w/1280,h/800),h/700);}
     root.style.setProperty('--s',s);
