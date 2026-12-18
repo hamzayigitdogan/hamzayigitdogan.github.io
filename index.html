@@ -14,7 +14,8 @@
 :root{--s:1;--tx:0px;--ty:0px;--round:'M PLUS Rounded 1c',Nunito,sans-serif}
 html,body{margin:0;height:100%}
 html{background:#4c3758}
-body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hidden}
+/* Zemin rengi mor; turuncu gökyüzü bir resim katmanı. Safari boşlukları zemin rengiyle doldurur. */
+body{background:#4c3758 linear-gradient(#eeb08f,#eeb08f) no-repeat;font-family:Nunito,sans-serif;color:#3b2443;overflow:hidden}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes flick{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.07)}}
 @keyframes rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -111,8 +112,6 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
   .pole,.pole-shadow{display:none}
   .chat{position:static;width:100%}
   .chat form{width:100%;max-width:540px}
-  /* Klavye açılınca iPhone sayfanın altından aşağısını da gösterir; orası mor kalsın */
-  .ui::after{content:'';position:absolute;left:0;right:0;top:100%;height:100vh;background:#4c3758;pointer-events:none}
 }
 /* Yatay telefon: yazılar solda, sahne sağda */
 @media (max-height:519px) and (min-aspect-ratio:6/5){
