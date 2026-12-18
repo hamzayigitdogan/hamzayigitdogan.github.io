@@ -114,7 +114,11 @@ body{background:#4c3758 linear-gradient(#eeb08f,#eeb08f) no-repeat;font-family:N
   .chat form{width:100%;max-width:540px}
   /* Telefonda klavye açıkken: sahne gizlenir, ekran mesajlara kalır (betik görünen alanı ölçer) */
   html.klavye .ui{top:var(--vt,0px);bottom:auto;height:var(--vh,100%);padding-top:56px;padding-bottom:8px}
-  html.klavye .scene,html.klavye .gap,html.klavye .note{display:none}
+  html.klavye .gap,html.klavye .note{display:none}
+  /* Sahne küçülüp görünen alanın altına oturur: ayı ve ateş yazı kutusunun hemen üstünde */
+  html.klavye .scene{position:fixed;transform:translate(var(--ktx,0px),var(--kty,0px)) scale(var(--ks,.5))}
+  html.klavye .ui{background:linear-gradient(transparent calc(100% - 24px),#4c3758 0)}
+  html.klavye .name{position:fixed;top:calc(var(--vt,0px) + 16px)}
   html.klavye .talk{flex:1 1 0;margin-top:0}
   html.klavye .log{flex:1 1 0}
 }
@@ -453,7 +457,9 @@ body{background:#4c3758 linear-gradient(#eeb08f,#eeb08f) no-repeat;font-family:N
   function klavye(){
     var ac=document.activeElement===msg&&!!dar&&dar.matches&&(dokunmatik||(vv&&vv.height<root.clientHeight-100));
     if(ac){
-      if(vv){root.style.setProperty('--vt',vv.offsetTop+'px');root.style.setProperty('--vh',vv.height+'px');}
+      var vt=vv?vv.offsetTop:0,vh=vv?vv.height:window.innerHeight,w=root.clientWidth,ks=Math.min(w/600,vh/700)*.75;
+      root.style.setProperty('--vt',vt+'px');root.style.setProperty('--vh',vh+'px');
+      root.style.setProperty('--ks',ks);root.style.setProperty('--ktx',(w/2-640*ks)+'px');root.style.setProperty('--kty',(vt+vh-70-650*ks)+'px');
       if(!klavyeAcik){klavyeAcik=true;root.classList.add('klavye');if(renk)renk.content='#4c3758';setTimeout(function(){kaydir(null,true);},50);}
     }else if(klavyeAcik){
       klavyeAcik=false;root.classList.remove('klavye');if(renk)renk.content=ilkRenk;
