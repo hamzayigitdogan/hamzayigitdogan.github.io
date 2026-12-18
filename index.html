@@ -112,6 +112,10 @@ body{background:#4c3758 linear-gradient(#eeb08f,#eeb08f) no-repeat;font-family:N
   .pole,.pole-shadow{display:none}
   .chat{position:static;width:100%}
   .chat form{width:100%;max-width:540px}
+  /* Telefonda klavye açıkken: sahne gizlenir, ekran mesajlara kalır (betik görünen alanı ölçer) */
+  html.klavye .ui{top:var(--vt,0px);bottom:auto;height:var(--vh,100%);padding-top:56px;padding-bottom:8px}
+  html.klavye .scene,html.klavye .gap,html.klavye .note{display:none}
+  html.klavye .talk{flex:1 1 0;margin-top:0}
 }
 /* Yatay telefon: yazılar solda, sahne sağda */
 @media (max-height:519px) and (min-aspect-ratio:6/5){
@@ -440,6 +444,27 @@ body{background:#4c3758 linear-gradient(#eeb08f,#eeb08f) no-repeat;font-family:N
       });
   });
   btn.addEventListener('animationend',function(){btn.classList.remove('ucus');});
+  // Telefonda klavye açılınca görünen alan küçülür: arayüzü o alana sığdır, Safari rengini mor yap.
+  var vv=window.visualViewport,dar=window.matchMedia?matchMedia('(max-width:699px),(max-height:519px),(max-aspect-ratio:6/5)'):null;
+  var dokunmatik=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+  var renk=document.querySelector('meta[name=theme-color]'),ilkRenk=renk?renk.content:'';
+  var klavyeAcik=false,kapatZamani=null;
+  function klavye(){
+    var ac=document.activeElement===msg&&!!dar&&dar.matches&&(dokunmatik||(vv&&vv.height<root.clientHeight-100));
+    if(ac){
+      if(vv){root.style.setProperty('--vt',vv.offsetTop+'px');root.style.setProperty('--vh',vv.height+'px');}
+      if(!klavyeAcik){klavyeAcik=true;root.classList.add('klavye');if(renk)renk.content='#4c3758';setTimeout(function(){kaydir(null,true);},50);}
+    }else if(klavyeAcik){
+      klavyeAcik=false;root.classList.remove('klavye');if(renk)renk.content=ilkRenk;
+      setTimeout(function(){kaydir(null,true);},50);
+    }
+  }
+  msg.addEventListener('focus',function(){clearTimeout(kapatZamani);klavye();});
+  // Düğmeye dokununca yerleşim hemen değişmesin diye kapanış biraz bekler
+  msg.addEventListener('blur',function(){kapatZamani=setTimeout(klavye,200);});
+  if(vv){vv.addEventListener('resize',klavye);vv.addEventListener('scroll',klavye);}
+  // Gönder düğmesine basınca klavye kapanmasın
+  btn.addEventListener('mousedown',function(e){e.preventDefault();});
   // Yeni sohbet: ekrandaki mesajlar silinir ve sunucu yeni bir geçmişle başlar.
   sifirla.addEventListener('click',function(){
     if(bekliyor)return;
