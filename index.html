@@ -111,6 +111,8 @@ body{background:#eeb08f;font-family:Nunito,sans-serif;color:#3b2443;overflow:hid
   .pole,.pole-shadow{display:none}
   .chat{position:static;width:100%}
   .chat form{width:100%;max-width:540px}
+  /* Klavye açılınca iPhone sayfanın altından aşağısını da gösterir; orası mor kalsın */
+  .ui::after{content:'';position:absolute;left:0;right:0;top:100%;height:100vh;background:#4c3758;pointer-events:none}
 }
 /* Yatay telefon: yazılar solda, sahne sağda */
 @media (max-height:519px) and (min-aspect-ratio:6/5){
